@@ -20,13 +20,19 @@ const createUser = async (req, res) => {
 
 const getUsers=async(req,res)=>{
     const users= await User.find();
-    res.render('index',{users});
+
 }
+
+
+const getEditUserPage = async (req, res) => {
+  const user = await User.findById(req.params.id);
+  res.render('editUser', { user });
+};
 
 
 
 const getAddUsersPage = (req, res) => {
-  res.render('add');
+  res.render('addUser');
 };
 
-module.exports={createUser,getAddUsersPage,deleteUser,getUsers};
+module.exports={createUser,getAddUsersPage,deleteUser,getUsers,getEditUserPage};

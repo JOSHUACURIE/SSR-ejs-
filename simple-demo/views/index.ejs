@@ -1,27 +1,72 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>User List</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <meta charset="UTF-8">
+  <title>Dashboard | Users & Tasks</title>
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  >
 </head>
 
 <body class="container mt-4">
-  <h1>Users</h1>
+
+  <!-- USERS SECTION -->
+  <h1 class="mb-3">Users</h1>
 
   <a href="/users/add" class="btn btn-primary mb-3">Add New User</a>
 
-  <ul class="list-group">
-    <% users.forEach(user => { %>
-      <li class="list-group-item d-flex justify-content-between align-items-center">
-        <span><%= user.name %> - <%= user.email %></span>
+  <% if (users && users.length > 0) { %>
+    <ul class="list-group mb-5">
+      <% users.forEach(user => { %>
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+          <span>
+            <strong><%= user.name %></strong> — <%= user.email %>
+          </span>
 
-<form action="/users/<%= user._id %>?_method=DELETE" method="POST" style="display:inline;">
-  <button type="submit" class="btn btn-danger btn-sm">Delete</button>
-</form>
+          <a href="/users/delete/<%= user._id %>" class="btn btn-danger btn-sm">
+            Delete
+          </a>
+        </li>
+      <% }) %>
+    </ul>
+  <% } else { %>
+    <p class="text-muted">No users found.</p>
+  <% } %>
 
+  <hr class="my-5">
 
-      </li>
-    <% }) %>
-  </ul>
+  <!-- TASKS SECTION -->
+  <h1 class="mb-3">Tasks</h1>
+
+  <a href="/tasks/add" class="btn btn-success mb-3">Add New Task</a>
+
+  <% if (tasks && tasks.length > 0) { %>
+    <ul class="list-group">
+      <% tasks.forEach(task => { %>
+        <li class="list-group-item">
+          <h5 class="mb-1"><%= task.name %></h5>
+
+          <p class="mb-1"><%= task.description %></p>
+
+          <small class="text-muted">
+            Due: <%= task.date ? new Date(task.date).toDateString() : 'No date' %>
+          </small>
+
+          <div class="mt-2">
+            <a href="/tasks/edit/<%= task._id %>" class="btn btn-warning btn-sm">
+              Edit
+            </a>
+            <a href="/tasks/delete/<%= task._id %>" class="btn btn-danger btn-sm">
+              Delete
+            </a>
+          </div>
+        </li>
+      <% }) %>
+    </ul>
+  <% } else { %>
+    <p class="text-muted">No tasks available.</p>
+  <% } %>
+
 </body>
 </html>
