@@ -1,0 +1,60 @@
+/* public/style.css */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f4f4;
+  margin: 0;
+  padding: 0;
+}
+
+h1 {
+  color: #333;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  background: #fff;
+  margin: 5px 0;
+  padding: 10px;
+  border-radius: 5px;
+}
+.container{
+    position: relative;
+    align-items: center;
+    display: grid;
+    background-color: rgb(16, 4, 61);
+    left: 40%;
+  justify-content: center;
+    width: 300px;
+    top: 3rem;
+    text-align: center;
+    border-radius: 10%;
+}
+.form{
+  
+    display: grid;
+    gap: 15px;
+}
+.form-header h1{
+      color: white;
+}
+.form input{
+    height: 30px;
+    width: 150px;
+    text-align: center;
+    border-radius: 5%;
+}
+.form button{
+    background-color: green;
+    color: white;
+    border-radius: 5%;
+    height: 25px;
+}
+
+.container a{
+    text-decoration: none;
+    color: rgb(0, 162, 255);
+}
